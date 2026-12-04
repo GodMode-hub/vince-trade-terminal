@@ -1,0 +1,204 @@
+:root {
+  --bg: #080d16;
+  --panel: #0f1726;
+  --elevated: #162238;
+  --border: #1e293b;
+  --cyan: #38bdf8;
+  --green: #34d399;
+  --red: #f87171;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+button { cursor: pointer; border: none; background: none; font: inherit; color: inherit; }
+
+.vt-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(8, 13, 22, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.vt-header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vt-brand {
+  font-weight: 800;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vt-brand span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--cyan);
+  background: rgba(56, 189, 248, 0.12);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.vt-logo-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+
+.vt-nav { display: flex; gap: 6px; }
+.vt-nav-btn {
+  padding: 7px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.vt-nav-btn.active { background: var(--elevated); color: var(--cyan); }
+
+.vt-status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.vt-live-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(52, 211, 153, 0.14);
+  color: var(--green);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+.vt-bal-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.vt-main { max-width: 1280px; margin: 0 auto; padding: 20px 18px 48px; }
+.vt-view { display: none; }
+.vt-view.active { display: block; }
+
+.vt-asset-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.vt-asset-pill {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.vt-asset-pill.active { border-color: var(--cyan); background: var(--elevated); }
+
+.vt-terminal-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+@media (min-width: 960px) { .vt-terminal-grid { grid-template-columns: 1.55fr 1fr; } }
+
+.vt-col-main, .vt-col-side { display: flex; flex-direction: column; gap: 18px; }
+
+.vt-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.vt-panel-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; color: #f8fafc; }
+.vt-chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.vt-mono-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--cyan); font-weight: 700; }
+.vt-price-line { display: flex; align-items: baseline; gap: 10px; font-size: 24px; font-weight: 800; }
+.vt-pos { color: var(--green); font-size: 14px; }
+.vt-neg { color: var(--red); font-size: 14px; }
+
+.vt-tf-group { display: flex; gap: 6px; }
+.vt-tf-btn {
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--elevated);
+  color: var(--muted);
+}
+.vt-tf-btn.active { background: var(--cyan); color: #080d16; }
+
+.vt-chart-box { background: #09101c; border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+.vt-chart-box svg { width: 100%; height: 210px; display: block; }
+
+.vt-ob-grid { display: flex; flex-direction: column; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+.vt-ob-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.vt-ob-row:hover { background: var(--elevated); }
+.vt-ob-ask { color: var(--red); }
+.vt-ob-bid { color: var(--green); }
+
+.vt-ticket-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+.vt-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.vt-input {
+  width: 100%;
+  background: #09101c;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 12px;
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  outline: none;
+}
+.vt-input:focus { border-color: var(--cyan); }
+
+.vt-preset-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 14px; }
+.vt-preset-btn { background: var(--elevated); border-radius: 7px; padding: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.vt-preset-btn:hover { color: var(--cyan); }
+
+.vt-order-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vt-buy-btn { background: var(--green); color: #062016; font-weight: 800; padding: 12px; border-radius: 10px; }
+.vt-sell-btn { background: var(--red); color: #2b0909; font-weight: 800; padding: 12px; border-radius: 10px; }
+
+.vt-exec-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.vt-table-wrap { overflow-x: auto; }
+.vt-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.vt-table th, .vt-table td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); }
+.vt-table th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+
+.vt-toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: var(--cyan);
+  color: #080d16;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  display: none;
+  z-index: 80;
+}
+.vt-toast.show { display: block; }

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VINCE TRADE — Multi-Asset Execution Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="vt-header">
+    <div class="vt-header-inner">
+      <div class="vt-brand">
+        <span class="vt-logo-dot"></span>
+        VINCE<span>TERMINAL PRO</span>
+      </div>
+      <nav class="vt-nav" aria-label="Terminal Views">
+        <button type="button" class="vt-nav-btn active" data-view="terminal" onclick="switchView('terminal')">Terminal</button>
+        <button type="button" class="vt-nav-btn" data-view="markets" onclick="switchView('markets')">Markets</button>
+        <button type="button" class="vt-nav-btn" data-view="portfolio" onclick="switchView('portfolio')">Portfolio</button>
+      </nav>
+      <div class="vt-status">
+        <button type="button" class="vt-live-btn" id="liveToggleBtn" onclick="toggleLiveFeed()">Live Feed: ON</button>
+        <div class="vt-bal-pill">USDT: <strong id="headerBalance">$14,250.00</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="vt-main">
+    <!-- TERMINAL VIEW -->
+    <section class="vt-view active" id="view-terminal">
+      <div class="vt-asset-bar" id="assetSwitcher"></div>
+
+      <div class="vt-terminal-grid">
+        <!-- CHART + EXECUTIONS -->
+        <div class="vt-col-main">
+          <div class="vt-panel">
+            <div class="vt-chart-head">
+              <div>
+                <div class="vt-mono-kicker" id="termPair">BTC / USDT</div>
+                <div class="vt-price-line">
+                  <span id="termPrice">$68,420.50</span>
+                  <span id="termChange" class="vt-pos">+6.84%</span>
+                </div>
+              </div>
+              <div class="vt-tf-group" id="tfGroup">
+                <button type="button" class="vt-tf-btn" data-tf="1H" onclick="setTimeframe('1H')">1H</button>
+                <button type="button" class="vt-tf-btn active" data-tf="24H" onclick="setTimeframe('24H')">24H</button>
+                <button type="button" class="vt-tf-btn" data-tf="1W" onclick="setTimeframe('1W')">1W</button>
+                <button type="button" class="vt-tf-btn" data-tf="1M" onclick="setTimeframe('1M')">1M</button>
+              </div>
+            </div>
+            <div class="vt-chart-box" id="chartContainer"></div>
+          </div>
+
+          <div class="vt-panel">
+            <h3 class="vt-panel-title">Recent Executions</h3>
+            <div id="executionsList"></div>
+          </div>
+        </div>
+
+        <!-- ORDER BOOK + ORDER TICKET -->
+        <div class="vt-col-side">
+          <div class="vt-panel">
+            <h3 class="vt-panel-title">Order Book <span style="font-size:11px; color:#64748b; font-weight:500;">(Click price to fill Limit)</span></h3>
+            <div class="vt-ob-grid" id="orderBook"></div>
+          </div>
+
+          <div class="vt-panel">
+            <div class="vt-ticket-tabs">
+              <button type="button" class="vt-tf-btn active" id="modeMarketBtn" onclick="setOrderMode('MARKET')">Market</button>
+              <button type="button" class="vt-tf-btn" id="modeLimitBtn" onclick="setOrderMode('LIMIT')">Limit</button>
+            </div>
+
+            <div id="limitPriceWrap" style="display:none; margin-bottom:12px;">
+              <label class="vt-label" for="limitPriceInput">Limit Price (USD)</label>
+              <input id="limitPriceInput" class="vt-input" type="number" step="0.01" />
+            </div>
+
+            <label class="vt-label" for="orderUsdInput">Order Amount (USD)</label>
+            <input id="orderUsdInput" class="vt-input" type="number" value="500" min="10" step="50" />
+
+            <div class="vt-preset-row">
+              <button type="button" class="vt-preset-btn" onclick="fillPct(0.25)">25%</button>
+              <button type="button" class="vt-preset-btn" onclick="fillPct(0.5)">50%</button>
+              <button type="button" class="vt-preset-btn" onclick="fillPct(1)">100%</button>
+            </div>
+
+            <div class="vt-order-btns">
+              <button type="button" class="vt-buy-btn" onclick="executeOrder('BUY')">Buy Long</button>
+              <button type="button" class="vt-sell-btn" onclick="executeOrder('SELL')">Sell Short</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARKETS VIEW -->
+    <section class="vt-view" id="view-markets">
+      <div class="vt-panel">
+        <h2 class="vt-panel-title" style="font-size:18px; margin-bottom:16px;">Multi-Asset Markets</h2>
+        <div id="marketsTable" class="vt-table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO VIEW -->
+    <section class="vt-view" id="view-portfolio">
+      <div class="vt-panel">
+        <h2 class="vt-panel-title" style="font-size:18px; margin-bottom:16px;">Open Holdings &amp; Equity</h2>
+        <div id="holdingsTable" class="vt-table-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="vt-toast" id="vtToast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
