@@ -1,0 +1,196 @@
+const assets = [
+  { pair: 'BTC / USDT', symbol: 'BTC', price: 68420.50, change: 6.84, series: [62100, 63400, 62900, 65100, 64800, 67200, 68420] },
+  { pair: 'ETH / USDT', symbol: 'ETH', price: 3520.80, change: 4.12, series: [3320, 3380, 3340, 3410, 3460, 3495, 3520] },
+  { pair: 'SOL / USDT', symbol: 'SOL', price: 188.45, change: 9.35, series: [164, 169, 173, 171, 180, 184, 188.45] },
+  { pair: 'AAPL / USD', symbol: 'AAPL', price: 228.90, change: 1.85, series: [222, 223.5, 224, 225.2, 226.8, 227.4, 228.9] },
+  { pair: 'NVDA / USD', symbol: 'NVDA', price: 142.30, change: -1.12, series: [145.5, 144.8, 144.2, 143.9, 143.0, 142.8, 142.3] }
+];
+
+let selectedAssetIdx = 0;
+let timeframe = '24H';
+let orderMode = 'MARKET';
+let usdtBalance = 14250.00;
+let liveFeed = true;
+const holdings = { BTC: 0.085, ETH: 1.4, SOL: 12, AAPL: 0, NVDA: 0 };
+const executions = [
+  { side: 'BUY', pair: 'BTC / USDT', amount: '0.0850 BTC', total: '$5,815.74', mode: 'MARKET' },
+  { side: 'SELL', pair: 'ETH / USDT', amount: '1.4000 ETH', total: '$4,928.00', mode: 'LIMIT' }
+];
+
+function toast(msg) {
+  const t = document.getElementById('vtToast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function switchView(view) {
+  document.querySelectorAll('.vt-view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + view));
+  document.querySelectorAll('.vt-nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
+  if (view === 'markets') renderMarkets();
+  if (view === 'portfolio') renderPortfolio();
+}
+
+function selectAsset(idx) {
+  selectedAssetIdx = idx;
+  renderAll();
+}
+
+function setTimeframe(tf) {
+  timeframe = tf;
+  document.querySelectorAll('#tfGroup .vt-tf-btn').forEach((b) => b.classList.toggle('active', b.dataset.tf === tf));
+  renderChart();
+}
+
+function setOrderMode(mode) {
+  orderMode = mode;
+  document.getElementById('modeMarketBtn').classList.toggle('active', mode === 'MARKET');
+  document.getElementById('modeLimitBtn').classList.toggle('active', mode === 'LIMIT');
+  document.getElementById('limitPriceWrap').style.display = mode === 'LIMIT' ? 'block' : 'none';
+  if (mode === 'LIMIT') {
+    document.getElementById('limitPriceInput').value = assets[selectedAssetIdx].price.toFixed(2);
+  }
+}
+
+function fillLimitPrice(price) {
+  setOrderMode('LIMIT');
+  document.getElementById('limitPriceInput').value = price.toFixed(2);
+  toast('Limit price set to $' + price.toFixed(2));
+}
+
+function fillPct(pct) {
+  document.getElementById('orderUsdInput').value = (usdtBalance * pct).toFixed(2);
+}
+
+function executeOrder(side) {
+  const asset = assets[selectedAssetIdx];
+  const usd = parseFloat(document.getElementById('orderUsdInput').value);
+  if (!usd || usd <= 0) return toast('Enter a valid USD amount');
+  const execPrice = orderMode === 'LIMIT'
+    ? (parseFloat(document.getElementById('limitPriceInput').value) || asset.price)
+    : asset.price;
+  const units = usd / execPrice;
+
+  if (side === 'BUY') {
+    if (usd > usdtBalance) return toast('Insufficient USDT balance');
+    usdtBalance -= usd;
+    holdings[asset.symbol] = (holdings[asset.symbol] || 0) + units;
+  } else {
+    if ((holdings[asset.symbol] || 0) < units) return toast('Insufficient ' + asset.symbol + ' holdings');
+    holdings[asset.symbol] -= units;
+    usdtBalance += usd;
+  }
+
+  executions.unshift({
+    side,
+    pair: asset.pair,
+    amount: units.toFixed(4) + ' ' + asset.symbol,
+    total: '$' + usd.toFixed(2),
+    mode: orderMode
+  });
+  toast(`${side} ${units.toFixed(4)} ${asset.symbol} filled`);
+  renderAll();
+}
+
+function renderChart() {
+  const asset = assets[selectedAssetIdx];
+  const factor = timeframe === '1H' ? 0.996 : timeframe === '1W' ? 0.97 : timeframe === '1M' ? 0.93 : 1;
+  const pts = asset.series.map((v, i) => (i === asset.series.length - 1 ? asset.price : v * factor));
+  const min = Math.min(...pts) * 0.995;
+  const max = Math.max(...pts) * 1.005;
+  const coords = pts.map((v, i) => {
+    const x = 15 + (i * 470) / (pts.length - 1);
+    const y = 185 - ((v - min) / (max - min || 1)) * 155;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+  const stroke = asset.change >= 0 ? '#34d399' : '#f87171';
+  const last = coords[coords.length - 1].split(',');
+  document.getElementById('chartContainer').innerHTML = `
+    <svg viewBox="0 0 500 200" preserveAspectRatio="none">
+      <polyline points="${coords.join(' ')}" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${last[0]}" cy="${last[1]}" r="5" fill="${stroke}"/>
+    </svg>`;
+}
+
+function renderOrderBook() {
+  const p = assets[selectedAssetIdx].price;
+  const asks = [0.004, 0.0025, 0.001].map((d) => p * (1 + d));
+  const bids = [0.001, 0.0025, 0.004].map((d) => p * (1 - d));
+  document.getElementById('orderBook').innerHTML = [
+    ...asks.map((a) => `<div class="vt-ob-row vt-ob-ask" onclick="fillLimitPrice(${a})"><span>$${a.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span><span>${(Math.random() * 2 + 0.2).toFixed(3)}</span></div>`),
+    `<div style="text-align:center; padding:4px 0; color:#94a3b8; font-size:11px;">Spread &bull; $${(p * 0.002).toFixed(2)}</div>`,
+    ...bids.map((b) => `<div class="vt-ob-row vt-ob-bid" onclick="fillLimitPrice(${b})"><span>$${b.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span><span>${(Math.random() * 2 + 0.2).toFixed(3)}</span></div>`)
+  ].join('');
+}
+
+function renderMarkets() {
+  document.getElementById('marketsTable').innerHTML = `
+    <table class="vt-table">
+      <thead><tr><th>Pair</th><th>Last Price</th><th>24h Change</th><th>Action</th></tr></thead>
+      <tbody>
+        ${assets.map((a, i) => `
+          <tr>
+            <td><strong>${a.pair}</strong></td>
+            <td>$${a.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+            <td class="${a.change >= 0 ? 'vt-pos' : 'vt-neg'}">${a.change >= 0 ? '+' : ''}${a.change.toFixed(2)}%</td>
+            <td><button type="button" class="vt-tf-btn active" onclick="selectAsset(${i}); switchView('terminal')">Trade</button></td>
+          </tr>`).join('')}
+      </tbody>
+    </table>`;
+}
+
+function renderPortfolio() {
+  document.getElementById('holdingsTable').innerHTML = `
+    <table class="vt-table">
+      <thead><tr><th>Asset</th><th>Holdings</th><th>Est. Value (USD)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>USDT (Cash)</strong></td><td>${usdtBalance.toFixed(2)}</td><td>$${usdtBalance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td></tr>
+        ${assets.map((a) => {
+          const qty = holdings[a.symbol] || 0;
+          return `<tr><td><strong>${a.symbol}</strong></td><td>${qty.toFixed(4)}</td><td>$${(qty * a.price).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td></tr>`;
+        }).join('')}
+      </tbody>
+    </table>`;
+}
+
+function renderAll() {
+  const asset = assets[selectedAssetIdx];
+  document.getElementById('headerBalance').textContent = '$' + usdtBalance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  document.getElementById('assetSwitcher').innerHTML = assets.map((a, i) => `
+    <button type="button" class="vt-asset-pill ${i === selectedAssetIdx ? 'active' : ''}" onclick="selectAsset(${i})">
+      <span>${a.symbol}</span>
+      <span class="${a.change >= 0 ? 'vt-pos' : 'vt-neg'}" style="font-size:11.5px;">${a.change >= 0 ? '+' : ''}${a.change.toFixed(2)}%</span>
+    </button>`).join('');
+
+  document.getElementById('termPair').textContent = asset.pair;
+  document.getElementById('termPrice').textContent = '$' + asset.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const chgEl = document.getElementById('termChange');
+  chgEl.textContent = (asset.change >= 0 ? '+' : '') + asset.change.toFixed(2) + '%';
+  chgEl.className = asset.change >= 0 ? 'vt-pos' : 'vt-neg';
+
+  document.getElementById('executionsList').innerHTML = executions.slice(0, 6).map((o) => `
+    <div class="vt-exec-row">
+      <span><strong class="${o.side === 'BUY' ? 'vt-pos' : 'vt-neg'}">${o.side}</strong> ${o.pair} <span style="color:#64748b;">(${o.mode})</span></span>
+      <span>${o.amount} &bull; <strong>${o.total}</strong></span>
+    </div>`).join('');
+
+  renderChart();
+  renderOrderBook();
+}
+
+function toggleLiveFeed() {
+  liveFeed = !liveFeed;
+  document.getElementById('liveToggleBtn').textContent = liveFeed ? 'Live Feed: ON' : 'Live Feed: OFF';
+}
+
+setInterval(() => {
+  if (!liveFeed) return;
+  assets.forEach((a) => {
+    const delta = (Math.random() - 0.49) * 0.0025;
+    a.price = Math.max(1, a.price * (1 + delta));
+    a.series[a.series.length - 1] = a.price;
+  });
+  renderAll();
+}, 3200);
+
+renderAll();
