@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio &amp; Equity — VINCE TRADE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="vt-header">
+    <div class="vt-header-inner">
+      <a href="index.html" class="vt-brand">
+        <span class="vt-logo-dot"></span>
+        VINCE<span>QUANT DESK</span>
+      </a>
+      <nav class="vt-nav" aria-label="Terminal Views">
+        <a href="index.html" class="vt-nav-btn">Terminal</a>
+        <a href="markets.html" class="vt-nav-btn">Markets</a>
+        <a href="portfolio.html" class="vt-nav-btn active">Portfolio</a>
+      </nav>
+      <div class="vt-status">
+        <div class="vt-bal-pill">USDT: <strong id="headerBalance">$14,250.00</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="vt-main">
+    <div class="vt-panel" style="margin-bottom:18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h1 class="vt-panel-title" style="font-size:20px; margin:0;">Open Holdings &amp; Equity</h1>
+        <button type="button" class="vt-tf-btn" onclick="resetDemo()">Reset Demo Account</button>
+      </div>
+      <div id="holdingsTable" class="vt-table-wrap"></div>
+    </div>
+
+    <div class="vt-panel">
+      <h2 class="vt-panel-title" style="font-size:17px;">Full Execution Ledger</h2>
+      <div id="executionsList"></div>
+    </div>
+  </main>
+
+  <div class="vt-toast" id="vtToast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
