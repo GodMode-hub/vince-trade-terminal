@@ -1,9 +1,12 @@
 const assets = [
-  { pair: 'BTC / USDT', symbol: 'BTC', price: 68420.50, change: 6.84, series: [62100, 63400, 62900, 65100, 64800, 67200, 68420] },
-  { pair: 'ETH / USDT', symbol: 'ETH', price: 3520.80, change: 4.12, series: [3320, 3380, 3340, 3410, 3460, 3495, 3520] },
-  { pair: 'SOL / USDT', symbol: 'SOL', price: 188.45, change: 9.35, series: [164, 169, 173, 171, 180, 184, 188.45] },
-  { pair: 'AAPL / USD', symbol: 'AAPL', price: 228.90, change: 1.85, series: [222, 223.5, 224, 225.2, 226.8, 227.4, 228.9] },
-  { pair: 'NVDA / USD', symbol: 'NVDA', price: 142.30, change: -1.12, series: [145.5, 144.8, 144.2, 143.9, 143.0, 142.8, 142.3] }
+  { pair: 'BTC / USDT', symbol: 'BTC', price: 68420.50, change: 6.84, high: 69150, low: 63900, vol: '$1.42B', series: [62100, 63400, 62900, 65100, 64800, 67200, 68420] },
+  { pair: 'ETH / USDT', symbol: 'ETH', price: 3520.80, change: 4.12, high: 3590, low: 3340, vol: '$680M', series: [3320, 3380, 3340, 3410, 3460, 3495, 3520] },
+  { pair: 'SOL / USDT', symbol: 'SOL', price: 188.45, change: 9.35, high: 192.4, low: 170.2, vol: '$410M', series: [164, 169, 173, 171, 180, 184, 188.45] },
+  { pair: 'AAPL / USD', symbol: 'AAPL', price: 228.90, change: 1.85, high: 230.1, low: 224.0, vol: '$185M', series: [222, 223.5, 224, 225.2, 226.8, 227.4, 228.9] },
+  { pair: 'NVDA / USD', symbol: 'NVDA', price: 142.30, change: -1.12, high: 146.2, low: 141.5, vol: '$290M', series: [145.5, 144.8, 144.2, 143.9, 143.0, 142.8, 142.3] },
+  { pair: 'TSLA / USD', symbol: 'TSLA', price: 254.60, change: 3.45, high: 258.0, low: 245.1, vol: '$164M', series: [241, 244, 246, 245, 249, 252, 254.6] },
+  { pair: 'XAU / USD', symbol: 'XAU', price: 2685.40, change: 0.92, high: 2694, low: 2658, vol: '$512M', series: [2652, 2658, 2664, 2669, 2675, 2680, 2685.4] },
+  { pair: 'EUR / USD', symbol: 'EUR', price: 1.0842, change: -0.24, high: 1.089, low: 1.081, vol: '$890M', series: [1.088, 1.087, 1.086, 1.085, 1.085, 1.084, 1.0842] }
 ];
 
 let selectedAssetIdx = parseInt(localStorage.getItem('vt_asset_v1') || '0', 10);
@@ -159,13 +162,15 @@ function renderMarkets() {
   if (!el) return;
   el.innerHTML = `
     <table class="vt-table">
-      <thead><tr><th>Pair</th><th>Last Price</th><th>24h Change</th><th>Action</th></tr></thead>
+      <thead><tr><th>Pair</th><th>Last Price</th><th>24h Change</th><th>24h High / Low</th><th>24h Volume</th><th>Action</th></tr></thead>
       <tbody>
         ${assets.map((a, i) => `
           <tr>
             <td><strong>${a.pair}</strong></td>
             <td>$${a.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
             <td class="${a.change >= 0 ? 'vt-pos' : 'vt-neg'}">${a.change >= 0 ? '+' : ''}${a.change.toFixed(2)}%</td>
+            <td style="color:#8ca0cc;">$${a.high.toLocaleString()} / $${a.low.toLocaleString()}</td>
+            <td>${a.vol}</td>
             <td><button type="button" class="vt-tf-btn active" onclick="tradeFromMarkets(${i})">Trade &rarr;</button></td>
           </tr>`).join('')}
       </tbody>
