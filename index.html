@@ -14,7 +14,7 @@
     <div class="vt-header-inner">
       <div class="vt-brand">
         <span class="vt-logo-dot"></span>
-        VINCE<span>TERMINAL PRO</span>
+        VINCE<span>QUANT TERMINAL</span>
       </div>
       <nav class="vt-nav" aria-label="Terminal Views">
         <button type="button" class="vt-nav-btn active" data-view="terminal" onclick="switchView('terminal')">Terminal</button>
@@ -29,12 +29,23 @@
   </header>
 
   <main class="vt-main">
+    <!-- INSTITUTIONAL HERO BANNER -->
+    <div class="vt-banner">
+      <div class="vt-banner-copy">
+        <span class="vt-mono-kicker">INSTITUTIONAL LIQUIDITY ENGINE &bull; SUB-10MS ROUTING</span>
+        <h1>Multi-Asset Execution with <em>Real-Time</em> Depth.</h1>
+        <p>Switch between spot crypto and US equities, inspect candlestick or area liquidity curves, click any order book level to stage limit orders, and track portfolio equity live.</p>
+      </div>
+      <div class="vt-banner-art">
+        <img src="assets/terminal-hero.jpg" alt="VINCE Quant 3D Liquidity Visualization" />
+      </div>
+    </div>
+
     <!-- TERMINAL VIEW -->
     <section class="vt-view active" id="view-terminal">
       <div class="vt-asset-bar" id="assetSwitcher"></div>
 
       <div class="vt-terminal-grid">
-        <!-- CHART + EXECUTIONS -->
         <div class="vt-col-main">
           <div class="vt-panel">
             <div class="vt-chart-head">
@@ -45,7 +56,10 @@
                   <span id="termChange" class="vt-pos">+6.84%</span>
                 </div>
               </div>
-              <div class="vt-tf-group" id="tfGroup">
+              <div class="vt-tf-group">
+                <button type="button" class="vt-tf-btn active" id="chartAreaBtn" onclick="setChartType('area')">Area</button>
+                <button type="button" class="vt-tf-btn" id="chartCandleBtn" onclick="setChartType('candle')">Candles</button>
+                <span style="width:1px; background:#1e294a; margin:0 2px;"></span>
                 <button type="button" class="vt-tf-btn" data-tf="1H" onclick="setTimeframe('1H')">1H</button>
                 <button type="button" class="vt-tf-btn active" data-tf="24H" onclick="setTimeframe('24H')">24H</button>
                 <button type="button" class="vt-tf-btn" data-tf="1W" onclick="setTimeframe('1W')">1W</button>
@@ -61,10 +75,9 @@
           </div>
         </div>
 
-        <!-- ORDER BOOK + ORDER TICKET -->
         <div class="vt-col-side">
           <div class="vt-panel">
-            <h3 class="vt-panel-title">Order Book <span style="font-size:11px; color:#64748b; font-weight:500;">(Click price to fill Limit)</span></h3>
+            <h3 class="vt-panel-title">Order Book <span style="font-size:11px; color:#7b8bb2; font-weight:500;">(Click price to fill Limit)</span></h3>
             <div class="vt-ob-grid" id="orderBook"></div>
           </div>
 

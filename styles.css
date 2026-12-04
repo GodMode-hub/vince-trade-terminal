@@ -1,19 +1,21 @@
 :root {
-  --bg: #080d16;
-  --panel: #0f1726;
-  --elevated: #162238;
-  --border: #1e293b;
-  --cyan: #38bdf8;
-  --green: #34d399;
-  --red: #f87171;
-  --text: #e2e8f0;
-  --muted: #94a3b8;
+  --bg: #050816;
+  --panel: rgba(13, 20, 44, 0.86);
+  --elevated: #141f42;
+  --border: #1e2d5a;
+  --cyan: #00e5ff;
+  --mint: #00f5a0;
+  --coral: #ff4d6d;
+  --text: #eef4ff;
+  --muted: #8ca0cc;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  background: var(--bg);
+  background: radial-gradient(circle at 15% 10%, rgba(0, 229, 255, 0.1), transparent 35%),
+              radial-gradient(circle at 85% 80%, rgba(0, 245, 160, 0.08), transparent 38%),
+              var(--bg);
   color: var(--text);
   font-family: 'Inter', -apple-system, sans-serif;
   min-height: 100vh;
@@ -25,8 +27,8 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(8, 13, 22, 0.92);
-  backdrop-filter: blur(12px);
+  background: rgba(5, 8, 22, 0.9);
+  backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -41,33 +43,21 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
   gap: 12px;
 }
 
-.vt-brand {
-  font-weight: 800;
-  font-size: 1.15rem;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
+.vt-brand { font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
 .vt-brand span {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   color: var(--cyan);
-  background: rgba(56, 189, 248, 0.12);
+  background: rgba(0, 229, 255, 0.12);
+  border: 1px solid rgba(0, 229, 255, 0.28);
   padding: 3px 8px;
   border-radius: 6px;
 }
 
-.vt-logo-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+.vt-logo-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px var(--mint); }
 
 .vt-nav { display: flex; gap: 6px; }
-.vt-nav-btn {
-  padding: 7px 13px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
-}
+.vt-nav-btn { padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .vt-nav-btn.active { background: var(--elevated); color: var(--cyan); }
 
 .vt-status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -76,9 +66,9 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
   font-size: 11.5px;
   padding: 6px 10px;
   border-radius: 8px;
-  background: rgba(52, 211, 153, 0.14);
-  color: var(--green);
-  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: rgba(0, 245, 160, 0.12);
+  color: var(--mint);
+  border: 1px solid rgba(0, 245, 160, 0.35);
 }
 .vt-bal-pill {
   font-family: 'JetBrains Mono', monospace;
@@ -90,6 +80,28 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
 }
 
 .vt-main { max-width: 1280px; margin: 0 auto; padding: 20px 18px 48px; }
+
+.vt-banner {
+  background: linear-gradient(135deg, rgba(14, 24, 56, 0.92), rgba(7, 12, 30, 0.95));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+@media (min-width: 860px) { .vt-banner { grid-template-columns: 1.3fr 0.7fr; } }
+
+.vt-banner h1 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.15; margin: 6px 0 8px; }
+.vt-banner h1 em { color: var(--cyan); font-style: normal; }
+.vt-banner p { color: var(--muted); font-size: 13.5px; max-width: 580px; }
+
+.vt-banner-art { border-radius: 14px; overflow: hidden; height: 150px; border: 1px solid rgba(0, 229, 255, 0.25); }
+.vt-banner-art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+.vt-banner-art:hover img { transform: scale(1.06); }
+
 .vt-view { display: none; }
 .vt-view.active { display: block; }
 
@@ -105,7 +117,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
   align-items: center;
   gap: 8px;
 }
-.vt-asset-pill.active { border-color: var(--cyan); background: var(--elevated); }
+.vt-asset-pill.active { border-color: var(--cyan); background: var(--elevated); box-shadow: 0 0 18px rgba(0, 229, 255, 0.14); }
 
 .vt-terminal-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
 @media (min-width: 960px) { .vt-terminal-grid { grid-template-columns: 1.55fr 1fr; } }
@@ -114,6 +126,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
 
 .vt-panel {
   background: var(--panel);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 18px;
@@ -123,40 +136,27 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
 .vt-chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
 .vt-mono-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--cyan); font-weight: 700; }
 .vt-price-line { display: flex; align-items: baseline; gap: 10px; font-size: 24px; font-weight: 800; }
-.vt-pos { color: var(--green); font-size: 14px; }
-.vt-neg { color: var(--red); font-size: 14px; }
+.vt-pos { color: var(--mint); font-size: 14px; }
+.vt-neg { color: var(--coral); font-size: 14px; }
 
-.vt-tf-group { display: flex; gap: 6px; }
-.vt-tf-btn {
-  padding: 5px 11px;
-  border-radius: 7px;
-  font-size: 12px;
-  font-weight: 600;
-  background: var(--elevated);
-  color: var(--muted);
-}
-.vt-tf-btn.active { background: var(--cyan); color: #080d16; }
+.vt-tf-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.vt-tf-btn { padding: 5px 11px; border-radius: 7px; font-size: 12px; font-weight: 600; background: var(--elevated); color: var(--muted); }
+.vt-tf-btn.active { background: var(--cyan); color: #050816; }
 
-.vt-chart-box { background: #09101c; border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
-.vt-chart-box svg { width: 100%; height: 210px; display: block; }
+.vt-chart-box { background: #040713; border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+.vt-chart-box svg { width: 100%; height: 215px; display: block; }
 
 .vt-ob-grid { display: flex; flex-direction: column; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
-.vt-ob-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 5px 8px;
-  border-radius: 6px;
-  cursor: pointer;
-}
+.vt-ob-row { display: flex; justify-content: space-between; padding: 5px 8px; border-radius: 6px; cursor: pointer; }
 .vt-ob-row:hover { background: var(--elevated); }
-.vt-ob-ask { color: var(--red); }
-.vt-ob-bid { color: var(--green); }
+.vt-ob-ask { color: var(--coral); }
+.vt-ob-bid { color: var(--mint); }
 
 .vt-ticket-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
 .vt-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
 .vt-input {
   width: 100%;
-  background: #09101c;
+  background: #040713;
   border: 1px solid var(--border);
   border-radius: 9px;
   padding: 10px 12px;
@@ -172,17 +172,10 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
 .vt-preset-btn:hover { color: var(--cyan); }
 
 .vt-order-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.vt-buy-btn { background: var(--green); color: #062016; font-weight: 800; padding: 12px; border-radius: 10px; }
-.vt-sell-btn { background: var(--red); color: #2b0909; font-weight: 800; padding: 12px; border-radius: 10px; }
+.vt-buy-btn { background: var(--mint); color: #041e14; font-weight: 800; padding: 12px; border-radius: 10px; }
+.vt-sell-btn { background: var(--coral); color: #fff; font-weight: 800; padding: 12px; border-radius: 10px; }
 
-.vt-exec-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12.5px;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--border);
-}
-
+.vt-exec-row { display: flex; justify-content: space-between; font-size: 12.5px; padding: 9px 0; border-bottom: 1px solid var(--border); }
 .vt-table-wrap { overflow-x: auto; }
 .vt-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .vt-table th, .vt-table td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); }
@@ -193,7 +186,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
   bottom: 22px;
   right: 22px;
   background: var(--cyan);
-  color: #080d16;
+  color: #050816;
   font-weight: 700;
   font-size: 13px;
   padding: 10px 16px;
