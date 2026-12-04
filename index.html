@@ -20,6 +20,7 @@
         <a href="index.html" class="vt-nav-btn active">Terminal</a>
         <a href="markets.html" class="vt-nav-btn">Markets</a>
         <a href="portfolio.html" class="vt-nav-btn">Portfolio</a>
+        <a href="auth.html" class="vt-nav-btn" id="vtAuthNav">Trader Login</a>
       </nav>
       <div class="vt-status">
         <button type="button" class="vt-live-btn" id="liveToggleBtn" onclick="toggleLiveFeed()">Live Feed: ON</button>
@@ -28,19 +29,30 @@
     </div>
   </header>
 
-  <main class="vt-main">
-    <div class="vt-kpi-strip">
-      <div class="vt-kpi-visual">
-        <img src="assets/terminal-hero.jpg" alt="VINCE Liquidity Engine" />
-        <div>
-          <div class="vt-mono-kicker">LIQUIDITY ENGINE</div>
-          <div style="font-size:13px; font-weight:700;">Sub-10ms Smart Order Routing</div>
+  <!-- INTERACTIVE BACKGROUND PHOTO QUANT HERO -->
+  <section class="vt-bg-hero" id="vtParallaxHero">
+    <img id="vtHeroImg" src="assets/terminal-hero.jpg" alt="VINCE Quant 3D Liquidity" class="vt-bg-hero-img" />
+    <div class="vt-bg-hero-scrim"></div>
+    <div class="vt-bg-hero-inner">
+      <div>
+        <span class="vt-mono-kicker">INSTITUTIONAL MULTI-ASSET EXECUTION</span>
+        <h1>Precision Liquidity Across Crypto, Equities &amp; FX.</h1>
+        <p>Trade 8 global pairs with real-time order book depth, Area &amp; Candlestick charting, sub-10ms smart order routing, and instant portfolio equity tracking.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;">
+          <a href="#desk" class="vt-buy-btn" style="padding:10px 20px;">Launch Trading Desk &darr;</a>
+          <a href="auth.html" class="vt-tf-btn" style="padding:10px 18px;">Trader Account &rarr;</a>
         </div>
       </div>
-      <div class="vt-kpi-card"><span>24H Desk Volume</span><strong>$2.84B</strong></div>
-      <div class="vt-kpi-card"><span>Active Venues</span><strong>14 Exchanges</strong></div>
-      <div class="vt-kpi-card"><span>Execution Latency</span><strong style="color:#00f5a0;">8.4 ms</strong></div>
+      <div class="vt-hero-metrics">
+        <div class="vt-kpi-card"><span>24H Desk Volume</span><strong>$2.84B</strong></div>
+        <div class="vt-kpi-card"><span>Execution Latency</span><strong style="color:#00f5a0;">8.4 ms</strong></div>
+        <div class="vt-kpi-card"><span>Connected Venues</span><strong>14 Exchanges</strong></div>
+        <div class="vt-kpi-card"><span>Uptime SLA</span><strong style="color:#00e5ff;">99.99%</strong></div>
+      </div>
     </div>
+  </section>
+
+  <main id="desk" class="vt-main">
 
     <div class="vt-desk-grid">
       <aside class="vt-panel vt-watchlist-pane">
@@ -124,6 +136,31 @@
         </div>
       </div>
     </div>
+
+    <!-- INSTITUTIONAL INFRASTRUCTURE & FEE TIER CALCULATOR -->
+    <section class="vt-infra-grid reveal">
+      <div class="vt-panel">
+        <div class="vt-mono-kicker">01 &bull; SMART ROUTING</div>
+        <h3 style="margin:6px 0;">Sub-10ms Matching</h3>
+        <p style="font-size:13px; color:#8ca0cc;">Co-located order routing across 14 global liquidity venues minimizes slippage on large block orders.</p>
+      </div>
+      <div class="vt-panel">
+        <div class="vt-mono-kicker">02 &bull; CUSTODY</div>
+        <h3 style="margin:6px 0;">MPC Cold Vaults</h3>
+        <p style="font-size:13px; color:#8ca0cc;">98% of digital assets reside in hardware-isolated multi-party computation vaults with real-time proof of reserves.</p>
+      </div>
+      <div class="vt-panel">
+        <div class="vt-mono-kicker">03 &bull; API SUITE</div>
+        <h3 style="margin:6px 0;">WebSocket &amp; FIX 4.4</h3>
+        <p style="font-size:13px; color:#8ca0cc;">Stream level-2 order book ticks and automate algorithmic strategies with deterministic rate limits.</p>
+      </div>
+      <div class="vt-panel">
+        <div class="vt-mono-kicker">04 &bull; FEE TIER SIMULATOR</div>
+        <h3 style="margin:6px 0;" id="feeTierLabel">Tier 1 &bull; Maker 0.04%</h3>
+        <input type="range" min="1" max="4" value="1" oninput="updateFeeTier(this.value)" style="width:100%; accent-color:#00e5ff; margin-top:6px;" />
+        <p id="feeTierDesc" style="font-size:12px; color:#8ca0cc; margin-top:4px;">30d Volume: $0 – $1M &bull; Taker: 0.08%</p>
+      </div>
+    </section>
   </main>
 
   <div class="vt-toast" id="vtToast" role="status"></div>

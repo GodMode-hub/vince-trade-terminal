@@ -238,6 +238,57 @@ function toggleLiveFeed() {
   if (btn) btn.textContent = liveFeed ? 'Live Feed: ON' : 'Live Feed: OFF';
 }
 
+const vtHero = document.getElementById('vtParallaxHero');
+if (vtHero) {
+  vtHero.addEventListener('mousemove', (e) => {
+    const img = document.getElementById('vtHeroImg');
+    if (!img) return;
+    const x = (e.clientX / window.innerWidth - 0.5) * -16;
+    const y = (e.clientY / window.innerHeight - 0.5) * -12;
+    img.style.transform = `translate(${x}px, ${y}px) scale(1.04)`;
+  });
+}
+
+function updateFeeTier(tier) {
+  const tiers = {
+    1: ['Tier 1 • Maker 0.04%', '30d Volume: $0 – $1M • Taker: 0.08%'],
+    2: ['Tier 2 • Maker 0.02%', '30d Volume: $1M – $10M • Taker: 0.05%'],
+    3: ['Tier 3 • Maker 0.00%', '30d Volume: $10M – $50M • Taker: 0.03%'],
+    4: ['VIP • Maker -0.01% Rebate', '30d Volume: $50M+ • Taker: 0.015%']
+  };
+  const info = tiers[tier] || tiers[1];
+  document.getElementById('feeTierLabel').textContent = info[0];
+  document.getElementById('feeTierDesc').textContent = info[1];
+}
+
+function switchVtAuth(mode) {
+  document.getElementById('vtTabIn')?.classList.toggle('active', mode === 'signin');
+  document.getElementById('vtTabUp')?.classList.toggle('active', mode === 'signup');
+  const nw = document.getElementById('vtNameWrap');
+  if (nw) nw.style.display = mode === 'signup' ? 'block' : 'none';
+  const btn = document.getElementById('vtAuthBtn');
+  if (btn) btn.textContent = mode === 'signup' ? 'Open Trading Account' : 'Sign In to Terminal';
+}
+
+function handleVtAuth(e) {
+  e.preventDefault();
+  const email = document.getElementById('vtEmail').value.trim();
+  const name = (document.getElementById('vtName')?.value || '').trim() || email.split('@')[0];
+  localStorage.setItem('vt_trader', JSON.stringify({ name, email }));
+  document.getElementById('vtAuthMsg').textContent = `Authenticated as ${name}. Opening desk...`;
+  setTimeout(() => { window.location.href = 'index.html'; }, 700);
+}
+
+function vtDemoLogin() {
+  localStorage.setItem('vt_trader', JSON.stringify({ name: 'David Odemilin', email: 'david@vincetrade.io' }));
+  toast('Trader session active');
+  setTimeout(() => { window.location.href = 'index.html'; }, 600);
+}
+
+const vtTrader = JSON.parse(localStorage.getItem('vt_trader') || 'null');
+const vtNav = document.getElementById('vtAuthNav');
+if (vtTrader && vtNav) vtNav.textContent = vtTrader.name.split(' ')[0];
+
 setInterval(() => {
   if (!liveFeed) return;
   assets.forEach((a) => {
